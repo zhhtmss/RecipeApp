@@ -1,0 +1,50 @@
+﻿<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Рецепти</h1>
+
+        <a href="/Recipe/Create" class="btn btn-primary">
+            + Новий рецепт
+        </a>
+    </div>
+
+    @foreach (var recipe in Model)
+    {
+        <div class="card shadow-sm mb-4">
+
+            <div class="card-body">
+
+                <h3 class="card-title">@recipe.Name</h3>
+
+                <p class="text-muted">
+                    @recipe.Description
+                </p>
+
+                <h5>Інгредієнти</h5>
+
+                <ul class="list-group mb-3">
+
+                    @foreach (var ingredient in recipe.Ingredients)
+                    {
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>@ingredient.Name</span>
+
+                            <span>
+                                @ingredient.Quantity @ingredient.Unit
+                            </span>
+                        </li>
+                    }
+
+                </ul>
+
+                <a href="/Recipe/Edit/@recipe.Id"
+                   class="btn btn-outline-primary">
+                    Редагувати
+                </a>
+
+            </div>
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,242 @@
+﻿@model Recipe
+
+<div class="container py-5">
+
+    <div class="card shadow">
+
+        <div class="card-body p-4">
+
+            <h1 class="mb-4">Редагування рецепта</h1>
+
+            <form method="post" action="/Recipe/Edit">
+
+                <input type="hidden"
+                       name="Id"
+                       value="@Model.Id" />
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Назва рецепта
+                    </label>
+
+                    <input type="text"
+                           name="Name"
+                           value="@Model.Name"
+                           class="form-control"
+                           required />
+
+                </div>
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Опис
+                    </label>
+
+                    <textarea name="Description"
+                              class="form-control"
+                              rows="4">@Model.Description</textarea>
+
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <h4>Інгредієнти</h4>
+
+                    <button type="button"
+                            class="btn btn-success"
+                            onclick="addIngredient()">
+                        + Add
+                    </button>
+
+                </div>
+
+                <div id="ingredients">
+
+                    @for (int i = 0; i < Model.Ingredients.Count; i++)
+                    {
+                        <div class="ingredient card bg-light mb-3">
+
+                            <div class="card-body">
+
+                                <div class="row g-2 align-items-end">
+
+                                    <div class="col-md-5">
+
+                                        <label class="form-label">
+                                            Назва
+                                        </label>
+
+                                        <input type="text"
+                                               name="Ingredients[@i].Name"
+                                               value="@Model.Ingredients[i].Name"
+                                               class="form-control"
+                                               required />
+
+                                    </div>
+
+                                    <div class="col-md-2">
+
+                                        <label class="form-label">
+                                            Кількість
+                                        </label>
+
+                                        <input type="number"
+                                               name="Ingredients[@i].Quantity"
+                                               value="@Model.Ingredients[i].Quantity"
+                                               class="form-control"
+                                               step="any"
+                                               required />
+
+                                    </div>
+
+                                    <div class="col-md-3">
+
+                                        <label class="form-label">
+                                            Одиниця
+                                        </label>
+
+                                        <input type="text"
+                                               name="Ingredients[@i].Unit"
+                                               value="@Model.Ingredients[i].Unit"
+                                               class="form-control"
+                                               required />
+
+                                    </div>
+
+                                    <div class="col-md-2">
+
+                                        <button type="button"
+                                                class="btn btn-danger w-100"
+                                                onclick="removeIngredient(this)">
+                                            Remove
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Зберегти зміни
+                </button>
+
+                <a href="/Recipe/Index"
+                   class="btn btn-secondary">
+                    Скасувати
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    let ingredientIndex = @Model.Ingredients.Count;
+
+    function addIngredient() {
+
+        const container =
+            document.getElementById("ingredients");
+
+        const div =
+            document.createElement("div");
+
+        div.className = "ingredient card bg-light mb-3";
+
+        div.innerHTML = `
+                <div class="card-body">
+
+                    <div class="row g-2 align-items-end">
+
+                        <div class="col-md-5">
+                            <label class="form-label">Назва</label>
+
+                            <input type="text"
+                                   name="Ingredients[${ingredientIndex}].Name"
+                                   class="form-control"
+                                   required />
+                        </div>
+
+                        <div class="col-md-2">
+                            <label class="form-label">Кількість</label>
+
+                            <input type="number"
+                                   name="Ingredients[${ingredientIndex}].Quantity"
+                                   class="form-control"
+                                   step="any"
+                                   required />
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Одиниця</label>
+
+                            <input type="text"
+                                   name="Ingredients[${ingredientIndex}].Unit"
+                                   class="form-control"
+                                   required />
+                        </div>
+
+                        <div class="col-md-2">
+
+                            <button type="button"
+                                    class="btn btn-danger w-100"
+                                    onclick="removeIngredient(this)">
+                                Remove
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            `;
+
+        container.appendChild(div);
+
+        ingredientIndex++;
+    }
+
+    function removeIngredient(button) {
+
+        button.closest(".ingredient").remove();
+
+        updateIndexes();
+    }
+
+    function updateIndexes() {
+
+        const ingredients =
+            document.querySelectorAll(".ingredient");
+
+        ingredients.forEach((ingredient, index) => {
+
+            const inputs =
+                ingredient.querySelectorAll("input");
+
+            inputs[0].name =
+                `Ingredients[${index}].Name`;
+
+            inputs[1].name =
+                `Ingredients[${index}].Quantity`;
+
+            inputs[2].name =
+                `Ingredients[${index}].Unit`;
+        });
+
+        ingredientIndex = ingredients.length;
+    }
+
+</script>
